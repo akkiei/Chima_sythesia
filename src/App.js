@@ -5,9 +5,11 @@ import Loader from "./components/loader";
 
 function App() {
   const [formData, setFormData] = useState({
-    title: "Test",
-    description: "Test",
-    scriptText: "test script",
+    title: "Company Introduction Video",
+    description: "A video explaining the company, product, and target group.",
+    companyInfo: "",
+    productInfo: "",
+    targetGroupProfile: "",
     avatar: "",
     background: "",
   });
@@ -64,6 +66,9 @@ function App() {
     setLoading(true);
     setError("");
     setVideoUrl("");
+
+    const scriptText = `Welcome to our company! Here is some information about us: ${formData.companyInfo}. Our product, ${formData.productInfo}, is designed to meet your needs. Based on your profile as ${formData.targetGroupProfile}, we believe this product will be highly beneficial for you. We invite you to learn more about our product and how it can help you.`;
+
     try {
       const response = await axios.post(
         "https://api.synthesia.io/v2/videos",
@@ -86,7 +91,7 @@ function App() {
                   longBackgroundContentMatchMode: "trim",
                 },
               },
-              scriptText: formData.scriptText,
+              scriptText,
               avatar: formData.avatar,
               background: formData.background,
             },
@@ -159,10 +164,28 @@ function App() {
           />
         </label>
         <label>
-          Script Text:
+          Company Info:
           <textarea
-            name="scriptText"
-            value={formData.scriptText}
+            name="companyInfo"
+            value={formData.companyInfo}
+            onChange={handleChange}
+            required
+          />
+        </label>
+        <label>
+          Product Info:
+          <textarea
+            name="productInfo"
+            value={formData.productInfo}
+            onChange={handleChange}
+            required
+          />
+        </label>
+        <label>
+          Target Group Profile:
+          <textarea
+            name="targetGroupProfile"
+            value={formData.targetGroupProfile}
             onChange={handleChange}
             required
           />
