@@ -240,10 +240,9 @@ function App() {
       {videoUrl && (
         <div>
           <h2>Download your video:</h2>
-          <h4>404 Link not found! LOL :D</h4>
-          {/* <a href={videoUrl} download="synthesia_video.mp4"> */}
-            {/* Download Video */}
-          {/* </a> */}
+          <a href={videoUrl} download="synthesia_video.mp4">
+            Download Video
+          </a>
         </div>
       )}
     </div>
